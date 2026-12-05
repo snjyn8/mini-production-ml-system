@@ -11,27 +11,28 @@ Option A uses batch customer churn scoring to prioritize telecom subscribers for
 
 ## Reproduce the system
 
-Use Python 3.12. From the repository root on Windows, create the environment and install the pinned packages.
+Use Python 3.12. From the repository root in PowerShell, create the environment and install the pinned packages.
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pip check
+$py = '.\.venv\Scripts\python.exe'
+& $py -m pip install -r requirements.txt
+& $py -m pip check
 ```
 
-On macOS or Linux, use `python3.12 -m venv .venv` and run the remaining commands with `.venv/bin/python`.
-
-Activate the environment or substitute the platform-specific interpreter from above for `python`.
-Run from the project root.
+Run the rest of the workflow from the project root in the same PowerShell session.
 
 ```powershell
-python -m src.train
-python -m src.evaluate
-python -m serving.predict_batch --input evidence/heldout_input.csv --output evidence/heldout_scores.csv
-python -m serving.benchmark --repeats 7 --replay-rows 20000
-python -m src.monitor --input evidence/heldout_input.csv --output evidence/drift_heldout.json
-python -m unittest discover -s tests -v
+& $py -m src.train
+& $py -m src.evaluate
+& $py -m serving.predict_batch --input evidence/heldout_input.csv --output evidence/heldout_scores.csv
+& $py -m serving.benchmark --repeats 7 --replay-rows 20000
+& $py -m src.monitor --input evidence/heldout_input.csv --output evidence/drift_heldout.json
+& $py -m unittest discover -s tests -v
 ```
+
+On macOS or Linux, create the environment with `python3.12 -m venv .venv` and replace
+each `& $py` with `.venv/bin/python`.
 
 Train creates `artifacts/churn.joblib`, `artifacts/split_manifest.csv` and `evidence/training.json`.
 Evaluation checks the source and manifest hashes, then exports held-out metrics, PR points,
@@ -71,9 +72,11 @@ preserves valid prior output and should stop downstream delivery until the batch
 
 ## Monitoring
 
-- Run `src.monitor` on a rolling, model-versioned window with at least 200 records. Compare
-  raw inputs with train-only quantile bins and categorical counts. Review PSI ≥ 0.25,
-  missingness up at least 5 percentage points, or unknown tariff rate ≥ 2%.
+- Run `src.monitor` on the most recent seven daily batches scored by the active model
+  version, with at least 200 distinct subscriber records. Inspect score throughput and
+  missingness for smaller batches. Compare raw inputs with train-only quantile bins
+  and categorical counts. Review PSI ≥ 0.25, missingness up at least 5 percentage
+  points, or unknown tariff rate ≥ 2%.
 - Page on a failed run. Review wall throughput below 70% of the established rate at
   comparable batch size in three consecutive successful runs. Confirm upstream schema and
   artifact integrity, correct the issue, and rerun the same input before releasing results.

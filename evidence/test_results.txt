@@ -1,0 +1,15 @@
+test_drift_has_minimum_sample_and_detects_unknown_tariff (test_system.ChurnSystemTests.test_drift_has_minimum_sample_and_detects_unknown_tariff) ... ok
+test_duplicates_missing_header_and_empty_batch_rejected (test_system.ChurnSystemTests.test_duplicates_missing_header_and_empty_batch_rejected) ... ok
+test_grouped_split_is_reproducible (test_system.ChurnSystemTests.test_grouped_split_is_reproducible) ... ok
+test_heldout_evidence_reconciles (test_system.ChurnSystemTests.test_heldout_evidence_reconciles) ... ok
+test_imputer_is_fitted_on_training_rows (test_system.ChurnSystemTests.test_imputer_is_fitted_on_training_rows) ... ok
+test_malformed_batch_returns_two_and_preserves_existing_output (test_system.ChurnSystemTests.test_malformed_batch_returns_two_and_preserves_existing_output) ... ok
+test_missing_and_corrupt_artifacts_fail_closed (test_system.ChurnSystemTests.test_missing_and_corrupt_artifacts_fail_closed) ... ok
+test_missing_unseen_and_extreme_inputs_score_in_order (test_system.ChurnSystemTests.test_missing_unseen_and_extreme_inputs_score_in_order) ... ok
+test_serialized_pipeline_matches_fit (test_system.ChurnSystemTests.test_serialized_pipeline_matches_fit) ... ok
+test_threshold_uses_validation_precision_floor (test_system.ChurnSystemTests.test_threshold_uses_validation_precision_floor) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.041s
+
+OK

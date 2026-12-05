@@ -1,1 +1,3 @@
 "data/Customer Churn.csv" -text
+artifacts/split_manifest.csv text eol=lf
+artifacts/*.joblib binary

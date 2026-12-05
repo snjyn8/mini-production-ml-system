@@ -1,0 +1,62 @@
+{
+  "model_version": "churn-6c04ee0fa447",
+  "rows": 643,
+  "minimum_rows": 200,
+  "alert_features": [],
+  "features": {
+    "call_failure": {
+      "psi": 0.003620809494066881,
+      "missing_rate_change": 0.0,
+      "unknown_rate": 0.0,
+      "review_reasons": []
+    },
+    "complains": {
+      "psi": 0.0,
+      "missing_rate_change": 0.0,
+      "unknown_rate": 0.0,
+      "review_reasons": []
+    },
+    "subscription_length": {
+      "psi": 0.0028214178331645618,
+      "missing_rate_change": 0.0,
+      "unknown_rate": 0.0,
+      "review_reasons": []
+    },
+    "charge_amount": {
+      "psi": 0.0032489013090565384,
+      "missing_rate_change": 0.0,
+      "unknown_rate": 0.0,
+      "review_reasons": []
+    },
+    "seconds_of_use": {
+      "psi": 0.015570589075396648,
+      "missing_rate_change": 0.0,
+      "unknown_rate": 0.0,
+      "review_reasons": []
+    },
+    "frequency_of_use": {
+      "psi": 0.005549584949715297,
+      "missing_rate_change": 0.0,
+      "unknown_rate": 0.0,
+      "review_reasons": []
+    },
+    "frequency_of_sms": {
+      "psi": 0.019837790361685106,
+      "missing_rate_change": 0.0,
+      "unknown_rate": 0.0,
+      "review_reasons": []
+    },
+    "distinct_called_numbers": {
+      "psi": 0.023998448797002612,
+      "missing_rate_change": 0.0,
+      "unknown_rate": 0.0,
+      "review_reasons": []
+    },
+    "tariff_plan": {
+      "psi": 0.0009949648569147393,
+      "missing_rate_change": 0.0,
+      "unknown_rate": 0.0,
+      "review_reasons": []
+    }
+  }
+}

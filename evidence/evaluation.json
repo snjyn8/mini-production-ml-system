@@ -1,0 +1,45 @@
+{
+  "model_version": "churn-6c04ee0fa447",
+  "heldout": {
+    "rows": 643,
+    "churn": 102,
+    "prevalence": 0.15863141524105753
+  },
+  "prior_baseline": {
+    "average_precision": 0.15863141524105753,
+    "threshold": 0.5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "macro_f1": 0.45692567567567566,
+    "confusion_matrix": [
+      [
+        541,
+        0
+      ],
+      [
+        102,
+        0
+      ]
+    ],
+    "flagged": 0
+  },
+  "selected_model": {
+    "name": "weighted_random_forest",
+    "average_precision": 0.8008700703999412,
+    "threshold": 0.22679853892880622,
+    "precision": 0.5076142131979695,
+    "recall": 0.9803921568627451,
+    "macro_f1": 0.7842961848512264,
+    "confusion_matrix": [
+      [
+        444,
+        97
+      ],
+      [
+        2,
+        100
+      ]
+    ],
+    "flagged": 197
+  }
+}
